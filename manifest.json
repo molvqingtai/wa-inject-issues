@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "WA Inject Issues",
+  "version": "1.0.0",
+  "description": "Inject wa.js into WhatsApp Web for issue reproduction.",
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/wppconnect-wa.js"],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ]
+}
